@@ -3,6 +3,8 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: windows-latest
@@ -26,3 +28,17 @@ jobs:
         with:
           name: ApproachGuard-windows
           path: dist/ApproachGuard.exe
+      - name: Publish beta release
+        if: github.event_name == 'workflow_dispatch'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v0.1.0-beta
+          name: Approach Guard v0.1.0-beta
+          prerelease: true
+          files: dist/ApproachGuard.exe
+          body: |
+            First public beta. Free, read-only SimConnect advisory for MSFS 2024 (PC): ILS localizer disturbance, wake turbulence separation, and runway condition / braking action on approach.
+
+            Download ApproachGuard.exe below, start MSFS 2024, load into a flight, then run the exe and keep the window visible on approach. Nothing goes in your Community folder and nothing modifies your sim. Windows SmartScreen may warn about an unsigned exe from a new developer: More info, then Run anyway. Source code is in this repo.
+
+            Beta testers wanted: fly 2-3 approaches (ideally ILS with AI/live traffic, one in rain), then send back approach_guard_log.csv (created next to the exe) plus a screenshot. The developer builds on a Mac and flies on Xbox, so the live traffic feed still needs verification on real Windows PCs. If anything breaks, the log will say so - that is exactly what this beta is for. Credit in the release notes for testers who send logs.
