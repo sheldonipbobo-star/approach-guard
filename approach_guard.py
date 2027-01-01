@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+                      
 """Approach Guard v0.1.0-beta — MSFS 2024 micro-realism advisory utility.
 
 Read-only SimConnect client. Warns about:
@@ -30,7 +30,7 @@ from core import (IlsSituation, WakeSituation, RunwaySituation,
 VERSION = "0.1.0-beta"
 TRAFFIC_DEF_ID = 9001
 TRAFFIC_REQ_ID = 9002
-TRAFFIC_RADIUS_M = 30000  # ~16 NM
+TRAFFIC_RADIUS_M = 30000          
 
 
 def log_row(writer, **fields):
@@ -41,14 +41,14 @@ def log_row(writer, **fields):
 def evaluate(user, traffic):
     """user/traffic dicts -> (loc_msg, wake_msg, runway_msg, detail dict)."""
     agl = user.get("agl_ft") or 0
-    # --- LOC: intruder = ground traffic within 600 m of user position line
-    # (approximation for beta: any ground aircraft within 0.35 NM ahead)
+                                                                           
+                                                                        
     intruder, intruder_m = False, 9999.0
     leader, leader_nm = None, None
     for t in traffic:
         d_nm = haversine_nm(user["lat"], user["lon"], t["lat"], t["lon"])
         if d_nm < 0.05:
-            continue  # probably ourselves
+            continue                      
         brg = bearing_deg(user["lat"], user["lon"], t["lat"], t["lon"])
         ahead = angle_diff_deg(brg, user.get("heading_deg") or 0) < 45
         if t.get("on_ground") and ahead and d_nm < 0.35:
@@ -58,7 +58,7 @@ def evaluate(user, traffic):
             if leader_nm is None or d_nm < leader_nm:
                 leader, leader_nm = t, d_nm
     dots = disturbance_dots(IlsSituation(
-        distance_to_threshold_nm=max(0.5, agl / 318.0),  # ~3 deg glidepath
+        distance_to_threshold_nm=max(0.5, agl / 318.0),                    
         altitude_agl_ft=agl,
         intruder_in_sensitive_area=intruder,
         intruder_distance_m=intruder_m,
@@ -83,7 +83,7 @@ def evaluate(user, traffic):
                                             "rwycc": code, "precip": precip}
 
 
-# ---------------------------------------------------------------- simulate
+                                                                           
 def run_simulate(writer):
     print(f"Approach Guard {VERSION} — SIMULATE mode (no sim needed)")
     print("Simulated approach: VHHH 07L, A359 ahead, A20N following, heavy rain\n")
@@ -107,7 +107,7 @@ def run_simulate(writer):
     print("\nSimulate OK. On Windows with MSFS running, run without --simulate.")
 
 
-# ---------------------------------------------------------------- live
+                                                                       
 class TrafficFeed:
     """Nearby-aircraft data via RequestDataOnSimObjectType.
 
@@ -117,9 +117,9 @@ class TrafficFeed:
     tester's machine, the app keeps running with wake alerts disabled
     and logs the error — that log is exactly what beta testing is for.
     """
-    FIELDS = [  # (simvar, unit, datatype, struct fmt, size)
-        (b"TITLE", None, 9, "256s", 256),          # STRING256
-        (b"ATC TYPE", None, 6, "32s", 32),         # STRING32
+    FIELDS = [                                              
+        (b"TITLE", None, 9, "256s", 256),                     
+        (b"ATC TYPE", None, 6, "32s", 32),                   
         (b"PLANE LATITUDE", b"Degrees", 4, "d", 8),
         (b"PLANE LONGITUDE", b"Degrees", 4, "d", 8),
         (b"PLANE ALTITUDE", b"Feet", 4, "d", 8),
@@ -148,7 +148,7 @@ class TrafficFeed:
                     original(obj_data)
 
             sm.handle_simobject_event = handler
-        except Exception as exc:  # keep app alive, report in log
+        except Exception as exc:                                 
             self.error = repr(exc)
 
     def _parse(self, obj_data):
@@ -226,7 +226,7 @@ def run_live(writer):
             now = time.time()
             cdi_rate = 0.0
             if cdi is not None and prev_cdi is not None and prev_t:
-                # CDI is -127..127; ~51 units per dot
+                                                     
                 cdi_rate = abs(cdi - prev_cdi) / 51.0 / max(now - prev_t, 0.1)
             prev_cdi, prev_t = cdi, now
             heading_rad = _num(aq, "PLANE_HEADING_DEGREES_MAGNETIC")

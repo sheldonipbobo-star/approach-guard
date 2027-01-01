@@ -6,14 +6,14 @@ localizer needle, or the autopilot.
 from dataclasses import dataclass
 import math
 
-# ---------- ILS localizer disturbance ----------
+                                                 
 @dataclass
 class IlsSituation:
     distance_to_threshold_nm: float
     altitude_agl_ft: float
     intruder_in_sensitive_area: bool = False
     intruder_distance_m: float = 9999.0
-    terrain_blockage: float = 0.0  # 0..1
+    terrain_blockage: float = 0.0        
     cdi_rate_dots_per_sec: float = 0.0
 
 
@@ -38,7 +38,7 @@ def loc_alert(dots: float) -> str:
     return "LOC NORMAL"
 
 
-# ---------- Wake turbulence separation ----------
+                                                  
 WAKE_SEPARATION_NM = {
     ("SUPER", "HEAVY"): 6, ("SUPER", "MEDIUM"): 7, ("SUPER", "LIGHT"): 8,
     ("HEAVY", "HEAVY"): 4, ("HEAVY", "MEDIUM"): 5, ("HEAVY", "LIGHT"): 6,
@@ -48,7 +48,7 @@ SUPER_TYPES = {"A388", "A225"}
 HEAVY_TYPES = {"A388", "B744", "B748", "B772", "B773", "B77W", "B788", "B789",
                "B78X", "A332", "A333", "A339", "A343", "A346", "A359", "A35K",
                "B763", "B764", "MD11", "B742", "A306", "A310", "B77L", "A124"}
-# Title keywords for traffic whose ATC type is missing/generic
+                                                              
 HEAVY_TITLE_WORDS = ("747", "777", "787", "767", "A330", "A340", "A350",
                      "A380", "MD-11", "MD11")
 LIGHT_TITLE_WORDS = ("Cessna 152", "Cessna 172", "C172", "C152", "DA40",
@@ -102,11 +102,11 @@ def wake_alert(s: WakeSituation) -> str:
     return "WAKE NORMAL"
 
 
-# ---------- Runway condition / braking action ----------
+                                                         
 @dataclass
 class RunwaySituation:
     temp_c: float
-    precip: str = "none"  # none | rain | heavy_rain | snow | ice
+    precip: str = "none"                                         
     standing_water: bool = False
 
 
@@ -137,7 +137,7 @@ def precip_from_simconnect(state_mask, rate_mm) -> str:
     return "none"
 
 
-# ---------- Geometry helpers ----------
+                                        
 def haversine_nm(lat1, lon1, lat2, lon2) -> float:
     r_nm = 3440.065
     p1, p2 = math.radians(lat1), math.radians(lat2)
